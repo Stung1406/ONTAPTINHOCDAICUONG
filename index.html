@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🥑 Bơ Ôn Tập Tin Học Đại Cương</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Nền trang trí -->
+  <div class="bg-deco" aria-hidden="true">
+    <span>⭐</span><span>☁️</span><span>🌈</span><span>🎈</span><span>✨</span><span>☁️</span><span>🌟</span><span>🦋</span>
+  </div>
+
+  <!-- ================= MÀN HÌNH CHÍNH ================= -->
+  <div id="screen-home" class="app-shell screen active">
+    <aside class="sidebar">
+      <div class="logo" title="Bơ Ôn Tập">🥑</div>
+      <nav>
+        <button class="nav-item active" data-nav="home" title="Trang chủ">🏠</button>
+        <button class="nav-item" data-nav="history" title="Lịch sử">📋</button>
+        <button class="nav-item" data-nav="help" title="Hướng dẫn">📖</button>
+      </nav>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="btn-back hidden" id="btn-home-back">‹ Quay lại</button>
+        <div class="topbar-title" id="topbar-title">Bơ Ôn Tập ✨</div>
+        <div class="topbar-right">
+          <div class="pill-stars" title="Tổng số sao em Bơ đã nhận">⭐ <b id="total-stars">0</b></div>
+          <div class="user">
+            <div class="avatar">🥑</div>
+            <div>
+              <div class="user-name">Em Bơ</div>
+              <div class="user-role">Học sinh giỏi</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Danh sách chuyên đề -->
+      <section id="view-topics" class="view active">
+        <div class="hero">
+          <div class="mascot bounce">🥑</div>
+          <div>
+            <h1>Chào em Bơ! 👋</h1>
+            <p>Hôm nay mình cùng ôn Tin học Đại cương nhé. Chọn một chủ đề bên dưới nào! 🚀</p>
+          </div>
+        </div>
+        <div class="topic-grid" id="topic-grid"></div>
+      </section>
+
+      <!-- Thẻ thông tin đề (giống Azota) -->
+      <section id="view-info" class="view">
+        <div class="info-card">
+          <div class="info-emoji" id="info-emoji">📘</div>
+          <h2 id="info-title">Tên đề</h2>
+          <div class="info-code">Mã đề thi: <b id="info-code">BO01</b> <span class="qr">▦</span></div>
+          <ul class="info-list">
+            <li><span>⏰ Thời gian làm bài</span><b>Không giới hạn</b></li>
+            <li><span>❓ Số lượng câu hỏi</span><b id="info-count">0</b></li>
+            <li><span>📝 Loại đề</span><b>Trắc nghiệm</b></li>
+            <li><span>👥 Tổng lượt đã làm của đề</span><b id="info-plays">0 lượt</b></li>
+            <li><span>🏆 Điểm cao nhất</span><b id="info-best">Chưa có</b></li>
+          </ul>
+          <div class="options">
+            <label class="switch-row"><input type="checkbox" id="opt-shuffle-q" checked /><span class="switch"></span> 🔀 Trộn thứ tự câu hỏi</label>
+            <label class="switch-row"><input type="checkbox" id="opt-shuffle-a" /><span class="switch"></span> 🎲 Trộn thứ tự đáp án</label>
+            <label class="switch-row"><input type="checkbox" id="opt-auto" checked /><span class="switch"></span> ⏩ Tự động chuyển câu sau khi kiểm tra</label>
+          </div>
+          <button class="btn-start" id="btn-start">Bắt đầu luyện tập ›</button>
+        </div>
+        <button class="btn-soft" id="btn-info-history">Xem lịch sử làm bài</button>
+      </section>
+
+      <!-- Lịch sử -->
+      <section id="view-history" class="view">
+        <div class="panel">
+          <h2>📋 Lịch sử làm bài của em Bơ</h2>
+          <div id="history-list"></div>
+          <button class="btn-soft danger" id="btn-clear-history">🗑️ Xoá lịch sử</button>
+        </div>
+      </section>
+
+      <!-- Hướng dẫn -->
+      <section id="view-help" class="view">
+        <div class="panel help">
+          <h2>📖 Hướng dẫn cho em Bơ</h2>
+          <ol>
+            <li>👉 Chọn một <b>chủ đề</b> ở trang chủ.</li>
+            <li>🟠 Bấm nút <b>Bắt đầu luyện tập</b>.</li>
+            <li>🔘 Bấm vào đáp án em nghĩ là đúng (hoặc phím <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd>).</li>
+            <li>✅ Bấm <b>Kiểm tra</b> (hoặc phím <kbd>Enter</kbd>) để xem đúng hay sai.</li>
+            <li>⏩ Máy sẽ tự chuyển sang câu tiếp theo. Mỗi câu đúng được 1 ⭐!</li>
+            <li>🔁 Làm xong có thể bấm <b>Ôn lại câu sai</b> để luyện thêm.</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= MÀN HÌNH LÀM BÀI ================= -->
+  <div id="screen-quiz" class="quiz-shell screen">
+    <header class="quiz-top">
+      <button class="btn-back" id="btn-quiz-back">‹ Quay lại</button>
+      <div class="quiz-candidate">Thí sinh: <b>Em Bơ 🥑</b></div>
+      <div class="quiz-tools">
+        <div class="timer">⏱️ <span id="timer">00:00:00</span></div>
+        <div class="streak" id="streak" title="Chuỗi đúng liên tiếp">🔥 0</div>
+        <button class="tool" id="btn-flag" title="Đánh dấu">🚩 <span class="hide-sm">Đánh dấu</span></button>
+        <button class="tool" id="btn-zoom-out" title="Thu nhỏ chữ">A-</button>
+        <button class="tool" id="btn-zoom-in" title="Phóng to chữ">A+</button>
+        <button class="tool" id="btn-sound" title="Bật/tắt âm thanh">🔊</button>
+        <button class="tool" id="btn-full" title="Toàn màn hình">⛶</button>
+      </div>
+    </header>
+
+    <div class="quiz-body" id="quiz-body">
+      <div class="shortcuts" id="shortcuts">
+        <b>Phím tắt:</b>
+        <span><kbd>1</kbd> → Chọn A</span>
+        <span><kbd>2</kbd> → Chọn B</span>
+        <span><kbd>3</kbd> → Chọn C</span>
+        <span><kbd>4</kbd> → Chọn D</span>
+        <span><kbd>Enter</kbd> → Kiểm tra/Câu hỏi tiếp theo</span>
+        <span><kbd>Esc</kbd> → Bỏ qua</span>
+        <button class="close-x" id="btn-close-shortcuts" title="Ẩn">✕</button>
+      </div>
+
+      <div class="question-card" id="question-card">
+        <div class="q-head">
+          <span class="q-badge" id="q-number">Câu 1</span>
+          <span class="q-topic" id="q-topic"></span>
+          <span class="q-flag hidden" id="q-flag">🚩 Đã đánh dấu</span>
+        </div>
+        <div class="q-text" id="q-text"></div>
+        <div class="divider"><span>Chọn một đáp án đúng</span></div>
+        <div class="answers" id="answers"></div>
+        <div class="feedback hidden" id="feedback">
+          <div class="fb-mascot" id="fb-mascot">🥑</div>
+          <div class="fb-content">
+            <div class="fb-title" id="fb-title"></div>
+            <div class="fb-msg" id="fb-msg"></div>
+            <div class="fb-note hidden" id="fb-note"></div>
+          </div>
+          <div class="auto-bar hidden" id="auto-bar"><i></i></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="quiz-bottom">
+      <button class="btn-restart" id="btn-restart">↻ <span class="hide-sm">Bắt đầu lại</span></button>
+      <div class="q-count">📋 Câu <b id="q-current">1</b>/<span id="q-total">1</span></div>
+      <div class="dots" id="dots"></div>
+      <button class="btn-check" id="btn-check" disabled>Kiểm tra</button>
+    </footer>
+  </div>
+
+  <!-- ================= MÀN HÌNH KẾT QUẢ ================= -->
+  <div id="screen-result" class="result-shell screen">
+    <div class="result-card">
+      <div class="result-mascot bounce" id="result-mascot">🏆</div>
+      <h1 id="result-title">Giỏi quá em Bơ ơi!</h1>
+      <div class="result-stars" id="result-stars"></div>
+      <div class="result-score"><b id="result-score">0</b><span>/10 điểm</span></div>
+      <div class="result-grid">
+        <div class="rg ok">✅<b id="r-correct">0</b><span>Câu đúng</span></div>
+        <div class="rg bad">❌<b id="r-wrong">0</b><span>Câu sai</span></div>
+        <div class="rg skip">⏭️<b id="r-skip">0</b><span>Bỏ qua</span></div>
+        <div class="rg time">⏱️<b id="r-time">0</b><span>Thời gian</span></div>
+      </div>
+      <div class="result-actions">
+        <button class="btn-start" id="btn-retry-wrong">🔁 Ôn lại câu sai</button>
+        <button class="btn-soft" id="btn-retry-all">↻ Làm lại cả đề</button>
+        <button class="btn-soft" id="btn-result-home">🏠 Về trang chủ</button>
+      </div>
+      <details class="review" id="review-box">
+        <summary>👀 Xem lại các câu làm sai</summary>
+        <div id="review-list"></div>
+      </details>
+    </div>
+  </div>
+
+  <canvas id="confetti"></canvas>
+  <div class="toast" id="toast"></div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

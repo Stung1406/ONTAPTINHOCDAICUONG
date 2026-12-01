@@ -183,7 +183,6 @@
     const opts = store.get('opts', {});
     if (opts.sq != null) $('#opt-shuffle-q').checked = opts.sq;
     if (opts.sa != null) $('#opt-shuffle-a').checked = opts.sa;
-    if (opts.auto != null) $('#opt-auto').checked = opts.auto;
     showView('info', 'Chuẩn bị luyện tập 🎒');
   }
 
@@ -199,7 +198,6 @@
     opts = opts || {
       sq: $('#opt-shuffle-q').checked,
       sa: $('#opt-shuffle-a').checked,
-      auto: $('#opt-auto').checked,
     };
     store.set('opts', opts);
     let qs = opts.sq ? shuffle(questions) : questions.slice();
@@ -251,6 +249,7 @@
     ).join('');
     $$('#answers .answer').forEach((b) => b.addEventListener('click', () => selectAnswer(Number(b.dataset.pos))));
     $('#feedback').classList.add('hidden');
+    $('#explain').classList.add('hidden');
     $('#q-current').textContent = quiz.idx + 1;
 
     if (q.status) showResultState(q, false);
@@ -345,19 +344,19 @@
     $('#fb-msg').innerHTML = msg;
     $('#fb-mascot').textContent = mascot;
     const note = $('#fb-note');
-    if (q.note) { note.innerHTML = '💡 ' + fmt(q.note); note.classList.remove('hidden'); } else note.classList.add('hidden');
+    note.classList.add('hidden');
     setCheckBtn();
     updateDots();
 
-    const bar = $('#auto-bar');
-    bar.classList.add('hidden'); bar.classList.remove('run');
-    if (fresh && quiz.opts.auto) {
-      const dur = q.status === 'ok' ? 1800 : (q.note ? 5000 : 3500);
-      bar.style.setProperty('--dur', dur + 'ms');
-      bar.classList.remove('hidden'); void bar.offsetWidth; bar.classList.add('run');
-      autoTimer = setTimeout(next, dur);
-    }
-    setTimeout(() => fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50);
+    // Phần giải thích đáp án — chỉ chuyển câu khi em bấm "Câu tiếp theo"
+    const ex = $('#explain');
+    const EXPLAIN = window.QUIZ_EXPLAIN || {};
+    const exText = EXPLAIN[q.id] || q.note || '';
+    $('#ex-answer').innerHTML = `✅ Đáp án đúng: <b>${LETTERS[correctPos]}.</b> ${fmt(q.options[q.answer])}`;
+    $('#ex-text').innerHTML = exText ? fmt(exText) : '';
+    $('#ex-text').classList.toggle('hidden', !exText);
+    ex.classList.remove('hidden');
+    setTimeout(() => ex.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50);
   }
 
   function next() {

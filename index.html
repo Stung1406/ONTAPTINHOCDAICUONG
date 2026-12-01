@@ -69,7 +69,6 @@
           <div class="options">
             <label class="switch-row"><input type="checkbox" id="opt-shuffle-q" checked /><span class="switch"></span> 🔀 Trộn thứ tự câu hỏi</label>
             <label class="switch-row"><input type="checkbox" id="opt-shuffle-a" /><span class="switch"></span> 🎲 Trộn thứ tự đáp án</label>
-            <label class="switch-row"><input type="checkbox" id="opt-auto" checked /><span class="switch"></span> ⏩ Tự động chuyển câu sau khi kiểm tra</label>
           </div>
           <button class="btn-start" id="btn-start">Bắt đầu luyện tập ›</button>
         </div>
@@ -94,7 +93,7 @@
             <li>🟠 Bấm nút <b>Bắt đầu luyện tập</b>.</li>
             <li>🔘 Bấm vào đáp án em nghĩ là đúng (hoặc phím <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd>).</li>
             <li>✅ Bấm <b>Kiểm tra</b> (hoặc phím <kbd>Enter</kbd>) để xem đúng hay sai.</li>
-            <li>⏩ Máy sẽ tự chuyển sang câu tiếp theo. Mỗi câu đúng được 1 ⭐!</li>
+            <li>💡 Đọc phần <b>giải thích đáp án</b>, rồi bấm <b>Câu tiếp theo</b> để làm tiếp. Mỗi câu đúng được 1 ⭐!</li>
             <li>🔁 Làm xong có thể bấm <b>Ôn lại câu sai</b> để luyện thêm.</li>
           </ol>
         </div>
@@ -146,7 +145,12 @@
             <div class="fb-msg" id="fb-msg"></div>
             <div class="fb-note hidden" id="fb-note"></div>
           </div>
-          <div class="auto-bar hidden" id="auto-bar"><i></i></div>
+        </div>
+        <div class="explain hidden" id="explain">
+          <div class="ex-head">💡 Giải thích đáp án</div>
+          <div class="ex-answer" id="ex-answer"></div>
+          <div class="ex-text" id="ex-text"></div>
+          <div class="ex-next">👉 Đọc xong bấm <b>Câu tiếp theo</b> (hoặc phím <kbd>Enter</kbd>) để làm tiếp nhé!</div>
         </div>
       </div>
     </div>
@@ -188,6 +192,7 @@
   <div class="toast" id="toast"></div>
 
   <script src="js/questions.js"></script>
+  <script src="js/explanations.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
